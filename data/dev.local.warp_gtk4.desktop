@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=WARP GTK4
+GenericName=Cloudflare WARP client
+Comment=Native GTK4 GUI for Cloudflare WARP (warp-cli)
+Exec=warp-gtk4
+Icon=warp-gtk4
+Terminal=false
+Categories=Network;Security;GTK;
+Keywords=vpn;cloudflare;warp;dns;
+StartupNotify=true
+StartupWMClass=dev.local.warp_gtk4

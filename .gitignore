@@ -1,0 +1,13 @@
+# Cloudflare's artwork is copied here locally but never committed/redistributed.
+assets/
+
+# Python
+__pycache__/
+*.pyc
+
+# Build artifacts
+*.rpm
+*.tar.gz
+/build/
+/dist/
+/rpmbuild/

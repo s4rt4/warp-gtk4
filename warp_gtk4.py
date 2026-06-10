@@ -36,6 +36,21 @@ ASSET_DIRS = [
     "/usr/lib/warp/data/flutter_assets/assets/svgs",
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"),
 ]
+
+# The official WARP app icon ships with cloudflare-warp; we reference it on disk
+# (never bundle it) for the window/About icon, falling back to our own icon name.
+OFFICIAL_APP_ICON_DIR = "/usr/lib/warp/data/flutter_assets/assets/app_icon/pngs"
+OFFICIAL_APP_ICON_NAME = "cloudflare-one-client-logo"
+
+
+def app_icon_name():
+    """Prefer the official WARP app icon if installed, else our own."""
+    if os.path.exists(os.path.join(
+            OFFICIAL_APP_ICON_DIR, OFFICIAL_APP_ICON_NAME + ".png")):
+        return OFFICIAL_APP_ICON_NAME
+    return "warp-gtk4"
+
+
 STATUS_ICONS = {
     "Connected": "cloud-connected.svg",
     "Connecting": "cloud-connecting.svg",
@@ -135,6 +150,7 @@ class WarpWindow(Adw.ApplicationWindow):
         self._current_mode = None
         self._current_protocol = None
         self._install_css()
+        self._install_icons()
 
         # ---- Layout scaffolding -------------------------------------------
         toolbar = Adw.ToolbarView()
@@ -360,6 +376,15 @@ class WarpWindow(Adw.ApplicationWindow):
         self.load_settings()
         self.refresh_status()
         GLib.timeout_add_seconds(POLL_INTERVAL_SECONDS, self._poll_tick)
+
+    def _install_icons(self):
+        """Make the official WARP app icon resolvable by name (for the window
+        and About dialog) by adding its on-disk directory to the icon theme."""
+        display = Gdk.Display.get_default()
+        if display is not None and os.path.isdir(OFFICIAL_APP_ICON_DIR):
+            theme = Gtk.IconTheme.get_for_display(display)
+            theme.add_search_path(OFFICIAL_APP_ICON_DIR)
+        Gtk.Window.set_default_icon_name(app_icon_name())
 
     def _install_css(self):
         """Style the connect switches: big pill in minimal mode, and a
@@ -915,9 +940,10 @@ class WarpWindow(Adw.ApplicationWindow):
 class WarpApp(Adw.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID)
-        # Window/taskbar icon. On Wayland the shell matches this against the
-        # installed .desktop file (named like APP_ID) to show the cloud icon.
-        Gtk.Window.set_default_icon_name("warp-gtk4")
+        # The window/taskbar icon is set in WarpWindow._install_icons() once the
+        # display (and the official icon search path) is available. On Wayland
+        # the dock icon comes from the installed .desktop file (named like
+        # APP_ID), which points at the official WARP app icon on disk.
         about = Gio.SimpleAction.new("about", None)
         about.connect("activate", self.on_about)
         self.add_action(about)
@@ -956,9 +982,9 @@ class WarpApp(Adw.Application):
         about = Adw.AboutWindow(
             transient_for=self.props.active_window,
             application_name="WARP GTK4",
-            application_icon="warp-gtk4",
+            application_icon=app_icon_name(),
             developer_name="Custom build",
-            version="0.2.1",
+            version="0.2.2",
             comments=(
                 "A minimal native GTK4/libadwaita GUI for the Cloudflare "
                 "warp-cli daemon, built for systems where the official WARP "

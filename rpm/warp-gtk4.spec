@@ -1,5 +1,5 @@
 Name:           warp-gtk4
-Version:        0.2.1
+Version:        0.2.2
 Release:        1%{?dist}
 Summary:        Native GTK4 GUI for the Cloudflare WARP CLI (warp-cli)
 
@@ -52,6 +52,10 @@ install -Dm0644 data/warp-gtk4.svg \
 %{_datadir}/icons/hicolor/scalable/apps/%{name}.svg
 
 %changelog
+* Wed Jun 10 2026 s4rt4 <surat.sarta@gmail.com> - 0.2.2-1
+- Use the official WARP app icon for the window and About dialog too (resolved
+  on disk via the icon theme, not bundled).
+
 * Wed Jun 10 2026 s4rt4 <surat.sarta@gmail.com> - 0.2.1-1
 - Load status SVGs from the official WARP assets/svgs/ subdir (icons were
   falling back to stock symbols when packaged).

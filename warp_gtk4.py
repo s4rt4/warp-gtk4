@@ -33,7 +33,7 @@ APP_ID = "dev.local.warp_gtk4"
 # and otherwise we fall back to stock symbolic icons. Cloudflare's artwork is
 # intentionally NOT bundled/redistributed with this project.
 ASSET_DIRS = [
-    "/usr/lib/warp/data/flutter_assets/assets",
+    "/usr/lib/warp/data/flutter_assets/assets/svgs",
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"),
 ]
 STATUS_ICONS = {
@@ -958,7 +958,7 @@ class WarpApp(Adw.Application):
             application_name="WARP GTK4",
             application_icon="warp-gtk4",
             developer_name="Custom build",
-            version="0.2",
+            version="0.2.1",
             comments=(
                 "A minimal native GTK4/libadwaita GUI for the Cloudflare "
                 "warp-cli daemon, built for systems where the official WARP "

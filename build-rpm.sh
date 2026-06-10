@@ -3,7 +3,7 @@
 set -euo pipefail
 
 NAME=warp-gtk4
-VERSION=0.2.0
+VERSION=0.2.1
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
 command -v rpmbuild >/dev/null || {
